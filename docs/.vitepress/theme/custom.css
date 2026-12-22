@@ -1,0 +1,631 @@
+/* CLASH DOODLE LAB V2.0｜编辑杂志风 × 手绘网络工程笔记 */
+
+:root {
+  --vp-c-brand-1: #1f56a6;
+  --vp-c-brand-2: #174484;
+  --vp-c-brand-3: #2a6bc9;
+  --vp-c-brand-soft: rgba(31, 86, 166, 0.1);
+
+  --cdl-paper: #faf7f0;
+  --cdl-warm: #f3eee3;
+  --cdl-card: #ffffff;
+  --cdl-ink: #16181d;
+  --cdl-muted: #566070;
+  --cdl-line: #d4cdbd;
+  --cdl-ink-line: #1e232b;
+  --cdl-blue: #1f56a6;
+  --cdl-blue-soft: #e6effb;
+  --cdl-yellow: #ffe45e;
+  --cdl-yellow-soft: #fff6c6;
+  --cdl-green: #146c43;
+  --cdl-green-soft: #e4f3eb;
+  --cdl-amber: #9a5b00;
+  --cdl-amber-soft: #fef2c7;
+  --cdl-red: #b42318;
+
+  --vp-c-bg: var(--cdl-paper);
+  --vp-c-bg-alt: #f2ede2;
+  --vp-c-bg-elv: #fffdf8;
+  --vp-c-bg-soft: #f3eee3;
+  --vp-c-text-1: var(--cdl-ink);
+  --vp-c-text-2: #3b4250;
+  --vp-c-text-3: var(--cdl-muted);
+  --vp-c-divider: #d9d2c4;
+
+  --vp-font-family-base: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  --vp-font-family-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+
+  --vp-nav-bg-color: rgba(250, 247, 240, 0.94);
+  --vp-nav-height: 68px;
+}
+
+.dark {
+  --cdl-paper: #14161b;
+  --cdl-warm: #1c2028;
+  --cdl-card: #1f232c;
+  --cdl-ink: #f1f3f6;
+  --cdl-muted: #98a2b3;
+  --cdl-line: #313745;
+  --cdl-ink-line: #5b667a;
+  --cdl-blue: #6da6fa;
+  --cdl-blue-soft: rgba(109, 166, 250, 0.14);
+  --cdl-yellow: #e5c644;
+  --cdl-yellow-soft: rgba(229, 198, 68, 0.15);
+  --cdl-green: #4ec58d;
+  --cdl-green-soft: rgba(78, 197, 141, 0.14);
+  --cdl-amber: #f4b74a;
+  --cdl-amber-soft: rgba(244, 183, 74, 0.14);
+  --cdl-red: #f97066;
+
+  --vp-c-bg: var(--cdl-paper);
+  --vp-c-bg-alt: #181b22;
+  --vp-c-bg-elv: #1f232c;
+  --vp-c-bg-soft: #1b1f27;
+  --vp-c-text-1: var(--cdl-ink);
+  --vp-c-text-2: #cbd2dd;
+  --vp-c-divider: #2c3240;
+  --vp-nav-bg-color: rgba(20, 22, 27, 0.94);
+}
+
+/* 工程方格点纸纹理背景 */
+body {
+  background-color: var(--cdl-paper);
+  background-image: radial-gradient(rgba(130, 122, 106, 0.24) 0.8px, transparent 0.8px);
+  background-size: 22px 22px;
+  color: var(--cdl-ink);
+  overflow-x: hidden;
+}
+
+.dark body {
+  background-image: radial-gradient(rgba(152, 162, 179, 0.14) 0.8px, transparent 0.8px);
+}
+
+.VPNavBar {
+  border-bottom: 1.5px solid var(--cdl-ink-line) !important;
+  backdrop-filter: blur(10px);
+}
+
+.VPNavBarTitle .logo {
+  height: 30px;
+  width: 30px;
+  object-fit: contain;
+  margin-right: 8px;
+}
+
+.VPNavBarTitle .title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--cdl-ink);
+  font-size: 16px;
+}
+
+/* 荧光笔高亮 */
+.cdl-mark {
+  background: linear-gradient(180deg, transparent 58%, var(--cdl-yellow) 58%, var(--cdl-yellow) 93%, transparent 93%);
+  padding: 0 3px;
+  color: inherit;
+  font-weight: 900;
+}
+
+.dark .cdl-mark {
+  background: linear-gradient(180deg, transparent 58%, rgba(229, 198, 68, 0.36) 58%, rgba(229, 198, 68, 0.36) 93%, transparent 93%);
+}
+
+/* 手绘便签胶带 */
+.cdl-tape {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cdl-yellow);
+  color: #16181d;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 4px 12px;
+  border: 1.5px solid #16181d;
+  transform: rotate(-1.2deg);
+  box-shadow: 2px 2px 0 #16181d;
+}
+
+/* 状态标签 */
+.cdl-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.cdl-badge--featured {
+  background: var(--cdl-yellow);
+  color: #16181d;
+  border: 1.5px solid #16181d;
+}
+
+.cdl-badge--verified {
+  background: var(--cdl-green-soft);
+  color: var(--cdl-green);
+}
+
+.cdl-badge--pending {
+  background: var(--cdl-amber-soft);
+  color: var(--cdl-amber);
+}
+
+.cdl-badge--blue {
+  background: var(--cdl-blue-soft);
+  color: var(--cdl-blue);
+}
+
+/* 按钮体系 */
+.cdl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 800;
+  border: 2px solid var(--cdl-ink-line);
+  border-radius: 6px;
+  text-decoration: none !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cdl-btn:hover {
+  transform: translate(-1px, -2px);
+}
+
+.cdl-btn--primary {
+  background: var(--cdl-blue);
+  color: #ffffff !important;
+  box-shadow: 3px 3px 0 var(--cdl-ink-line);
+}
+
+.cdl-btn--secondary {
+  background: transparent;
+  color: var(--cdl-ink) !important;
+  box-shadow: 3px 3px 0 rgba(22, 24, 29, 0.18);
+}
+
+.cdl-btn--yellow {
+  background: var(--cdl-yellow);
+  color: #16181d !important;
+  border-color: #16181d;
+  box-shadow: 3px 3px 0 #16181d;
+}
+
+.cdl-btn--sm {
+  padding: 6px 13px;
+  font-size: 13px;
+  box-shadow: 2px 2px 0 rgba(22, 24, 29, 0.22);
+}
+
+/* 通用杂志章节头（无边框、强排版层次） */
+.cdl-ed-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+  border-bottom: 2.5px solid var(--cdl-ink-line);
+}
+
+.cdl-ed-kicker {
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--cdl-blue);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.cdl-ed-head h2 {
+  margin: 0;
+  font-size: clamp(24px, 3.2vw, 32px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--cdl-ink);
+}
+
+.cdl-ed-head p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--cdl-muted);
+}
+
+/* 首页容器 */
+.cdl-home {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 18px 24px 72px;
+}
+
+.cdl-band {
+  margin-top: 68px;
+}
+
+/* 筛选胶囊 */
+.cdl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.cdl-filter-btn {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1.5px solid var(--cdl-ink-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cdl-ink);
+  cursor: pointer;
+}
+
+.cdl-filter-btn.is-active {
+  background: var(--cdl-ink);
+  color: var(--cdl-paper);
+}
+
+/* 文档内保留通用容器（仅供旧/次级 MD 组件使用） */
+.cdl-note {
+  background: var(--cdl-card);
+  border: 1.5px solid var(--cdl-ink-line);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+.cdl-dashed {
+  background: transparent;
+  border: 1.5px dashed var(--cdl-ink-line);
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+
+.cdl-brand-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #ffffff;
+  border: 1.5px solid var(--cdl-line);
+  padding: 2px;
+  flex-shrink: 0;
+}
+
+.cdl-featured-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cdl-spec-pill {
+  background: var(--cdl-warm);
+  border: 1.5px solid var(--cdl-line);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+
+.cdl-spec-pill span {
+  display: block;
+  font-size: 11px;
+  color: var(--cdl-muted);
+}
+
+.cdl-spec-pill strong {
+  display: block;
+  font-size: 14px;
+  margin-top: 2px;
+  color: var(--cdl-ink);
+}
+
+.cdl-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cdl-airport-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 12px;
+  color: var(--cdl-muted);
+}
+
+/* 表格滚动容器 */
+.cdl-table-wrap,
+.vp-doc table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cdl-table-wrap {
+  border-top: 2px solid var(--cdl-ink-line);
+  border-bottom: 2px solid var(--cdl-ink-line);
+}
+
+.cdl-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.cdl-table th,
+.cdl-table td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--cdl-line);
+  vertical-align: middle;
+}
+
+.cdl-table th {
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--cdl-muted);
+  white-space: nowrap;
+}
+
+.vp-doc h1 {
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  font-weight: 900;
+}
+
+.vp-doc h2 {
+  border-top: 1.5px dashed var(--cdl-line);
+  padding-top: 22px;
+  font-weight: 800;
+}
+
+.VPFooter {
+  background: var(--cdl-warm) !important;
+  border-top: 2px solid var(--cdl-ink-line) !important;
+}
+
+.VPFooter .message {
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 1040px;
+  margin: 0 auto 10px;
+}
+
+/* FAQ 折叠条（用于非目录区与首页精选） */
+.cdl-faq-item {
+  border-bottom: 1px solid var(--cdl-line);
+  padding: 14px 0;
+}
+
+.cdl-faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--cdl-ink);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.cdl-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.cdl-faq-item summary::after {
+  content: '+';
+  font-family: var(--vp-font-family-mono);
+  font-size: 18px;
+  color: var(--cdl-blue);
+  flex-shrink: 0;
+}
+
+.cdl-faq-item[open] summary::after {
+  content: '−';
+}
+
+.cdl-faq-item p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--cdl-muted);
+}
+
+/* AI 工具矩阵（/ai/） */
+.cdl-ai-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.cdl-ai-card {
+  background: var(--cdl-card);
+  border: 1.5px solid var(--cdl-ink-line);
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cdl-ai-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cdl-ai-head img {
+  width: 32px;
+  height: 32px;
+  max-width: 32px;
+  max-height: 32px;
+  object-fit: contain;
+  background: #ffffff;
+  border: 1px solid var(--cdl-line);
+  border-radius: 7px;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+/* 客户端矩阵（/clients/ 与 /tools/） */
+.cdl-client-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cdl-client-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: var(--cdl-card);
+  border: 1.5px solid var(--cdl-ink-line);
+  border-radius: 8px;
+  text-decoration: none !important;
+  color: inherit !important;
+  min-width: 0;
+}
+
+.cdl-client-item:hover {
+  border-color: var(--cdl-blue);
+}
+
+.cdl-client-item img {
+  width: 38px;
+  height: 38px;
+  max-width: 38px;
+  max-height: 38px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid var(--cdl-line);
+  padding: 3px;
+  flex-shrink: 0;
+}
+
+/* 机场列表与流媒体双栏（AirportRanking / AiMatrix） */
+.cdl-airport-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cdl-airport-row {
+  background: var(--cdl-card);
+  border: 1.5px solid var(--cdl-ink-line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cdl-airport-row.is-featured {
+  background: var(--cdl-yellow-soft);
+}
+
+.cdl-airport-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cdl-rank-num {
+  font-family: var(--vp-font-family-mono);
+  font-weight: 800;
+  font-size: 13px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--cdl-warm);
+  border: 1.5px solid var(--cdl-ink-line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cdl-airport-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.cdl-airport-info h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.cdl-airport-info p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--cdl-muted);
+}
+
+.cdl-airport-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+@media (max-width: 1024px) {
+  .cdl-ai-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .cdl-home {
+    padding: 14px 16px 52px;
+  }
+
+  .cdl-band {
+    margin-top: 48px;
+  }
+
+  .cdl-two-col,
+  .cdl-featured-specs,
+  .cdl-ai-grid,
+  .cdl-client-strip,
+  .cdl-airport-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 430px) {
+  .VPNavBarTitle .title {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

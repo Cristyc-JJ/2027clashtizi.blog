@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" fill="none">
+  <rect width="56" height="56" rx="14" fill="#F5F6FA"/>
+  <rect x="0.75" y="0.75" width="54.5" height="54.5" rx="13.25" stroke="#E5E8F0" stroke-width="1.5"/>
+  <rect x="6" y="6" width="44" height="44" rx="10" fill="#8275FF" fill-opacity="0.11"/>
+  <circle cx="43" cy="13" r="3" fill="#8275FF"/>
+  <text x="28" y="34" text-anchor="middle" fill="#171B2C" font-family="'Inter', 'SF Pro Display', system-ui, sans-serif" font-size="17" font-weight="800" letter-spacing="-0.5">PR</text>
+</svg>

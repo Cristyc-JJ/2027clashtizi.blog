@@ -1,0 +1,530 @@
+{
+  "summary": {
+    "mdCount": 103,
+    "htmlCount": 104,
+    "duplicateTitles": [],
+    "missingDescriptions": [],
+    "h1Issues": [],
+    "missingCanonical": 0,
+    "missingAlt": 0,
+    "jsonLdBlocks": 208,
+    "articlesOver5000Cn": 15
+  },
+  "wordCounts": [
+    {
+      "file": "knowledge/install/windows-clash-verge-rev/index.md",
+      "title": "Windows 安装 Clash Verge Rev 完整步骤（含架构选包与首次配置）",
+      "cnChars": 7274
+    },
+    {
+      "file": "knowledge/selection/how-to-choose-clash-airport/index.md",
+      "title": "Clash 机场怎么选择？2027 新手选购避坑核查清单",
+      "cnChars": 7255
+    },
+    {
+      "file": "knowledge/rules/tun-mode-guide/index.md",
+      "title": "Clash TUN 虚拟网卡模式与终端代理配置完整指南",
+      "cnChars": 7211
+    },
+    {
+      "file": "knowledge/subscription/import-and-update/index.md",
+      "title": "Clash 订阅怎么导入、更新与更换？全流程实操教程",
+      "cnChars": 6898
+    },
+    {
+      "file": "knowledge/basics/what-is-clash/index.md",
+      "title": "Clash 是什么？从原版核心到 Mihomo 生态的清晰科普",
+      "cnChars": 6752
+    },
+    {
+      "file": "knowledge/install/mobile-client-guide/index.md",
+      "title": "Android 与 iOS 手机端 Clash 生态客户端选择指南",
+      "cnChars": 6429
+    },
+    {
+      "file": "knowledge/install/macos-clash-setup/index.md",
+      "title": "macOS 安装 Clash Verge Rev 与权限设置指南（Apple Silicon / Intel）",
+      "cnChars": 5652
+    },
+    {
+      "file": "knowledge/rules/modes-and-dns/index.md",
+      "title": "Clash 规则模式、全局模式、直连模式与 DNS 设置详解",
+      "cnChars": 5588
+    },
+    {
+      "file": "knowledge/subscription/backup-and-convert/index.md",
+      "title": "Clash 多订阅管理、配置备份与订阅转换注意事项",
+      "cnChars": 5586
+    },
+    {
+      "file": "knowledge/selection/plan-and-multiplier/index.md",
+      "title": "Clash 机场套餐价格与流量倍率怎么比较？理性算账指南",
+      "cnChars": 5527
+    },
+    {
+      "file": "knowledge/troubleshooting/connection-failed/index.md",
+      "title": "Clash 节点无法连接与超时怎么办？12步系统排查清单",
+      "cnChars": 5409
+    },
+    {
+      "file": "knowledge/basics/clash-vs-verge-rev/index.md",
+      "title": "Clash 与 Clash Verge Rev 有什么区别？一张表看懂选型",
+      "cnChars": 5399
+    },
+    {
+      "file": "knowledge/basics/subscription-and-yaml/index.md",
+      "title": "Clash 订阅链接与 YAML 配置文件是什么？新手图解说明",
+      "cnChars": 5383
+    },
+    {
+      "file": "knowledge/selection/monthly-vs-yearly/index.md",
+      "title": "Clash 机场月付与年付有什么区别？首次购买怎么选",
+      "cnChars": 5264
+    },
+    {
+      "file": "knowledge/troubleshooting/subscription-error/index.md",
+      "title": "Clash 订阅更新失败与 YAML 配置文件报错排查指南",
+      "cnChars": 5132
+    },
+    {
+      "file": "guide/airports/46-2027-clash-airport-guide/index.md",
+      "title": "2027 Clash机场推荐：适合Clash用户的机场选择指南",
+      "cnChars": 3166
+    },
+    {
+      "file": "guide/basics/01-what-is-clash-complete/index.md",
+      "title": "Clash是什么？2027 Clash客户端功能、原理与使用完整指南",
+      "cnChars": 2568
+    },
+    {
+      "file": "guide/clients/39-windows-verge-rev-full/index.md",
+      "title": "Windows Clash Verge Rev完整安装和使用教程（2027版）",
+      "cnChars": 2563
+    },
+    {
+      "file": "guide/basics/02-clash-beginner-start/index.md",
+      "title": "Clash新手入门教程：从下载安装到首次成功连接",
+      "cnChars": 2517
+    },
+    {
+      "file": "guide/airports/47-clash-airport-sub-selection/index.md",
+      "title": "Clash机场订阅怎么选？兼容性、套餐和使用体验分析",
+      "cnChars": 2362
+    },
+    {
+      "file": "guide/troubleshooting/27-clash-connection-failed/index.md",
+      "title": "Clash连接失败怎么办？完整故障诊断指南",
+      "cnChars": 2308
+    },
+    {
+      "file": "guide/subscription/09-clash-sub-import-all-os/index.md",
+      "title": "Clash订阅导入完整教程：Windows、macOS、Android与iOS",
+      "cnChars": 2267
+    },
+    {
+      "file": "guide/rules/20-clash-switch-nodes/index.md",
+      "title": "Clash如何切换节点？节点选择和管理教程",
+      "cnChars": 2250
+    },
+    {
+      "file": "guide/airports/49-verify-airport-after-import/index.md",
+      "title": "Clash订阅导入后如何判断机场是否正常工作？",
+      "cnChars": 2243
+    },
+    {
+      "file": "guide/basics/06-clash-subscription-link/index.md",
+      "title": "Clash订阅链接是什么？获取、导入和更新完整教程",
+      "cnChars": 2239
+    },
+    {
+      "file": "guide/basics/04-clash-verge-rev-guide/index.md",
+      "title": "Clash Verge Rev是什么？2027完整安装与使用教程",
+      "cnChars": 2213
+    },
+    {
+      "file": "guide/basics/07-clash-nodes-multiplier/index.md",
+      "title": "Clash节点是什么？节点信息、延迟、倍率与流量解释",
+      "cnChars": 2201
+    },
+    {
+      "file": "guide/basics/08-clash-modes-difference/index.md",
+      "title": "Clash全局模式、规则模式和直连模式有什么区别？",
+      "cnChars": 2192
+    },
+    {
+      "file": "guide/rules/19-clash-rules-domain-cidr-geo/index.md",
+      "title": "Clash规则模式完整教程：DOMAIN、IP-CIDR和GEO规则",
+      "cnChars": 2158
+    },
+    {
+      "file": "guide/airports/50-clash-beginner-airport-guide/index.md",
+      "title": "Clash新手机场推荐：从订阅导入到日常使用的完整指南",
+      "cnChars": 2149
+    },
+    {
+      "file": "guide/airports/48-clash-airport-compatibility/index.md",
+      "title": "Clash机场推荐榜：如何判断订阅质量与客户端兼容性？",
+      "cnChars": 2135
+    },
+    {
+      "file": "guide/rules/23-clash-routing-strategies/index.md",
+      "title": "Clash如何设置直连、代理与全局分流？",
+      "cnChars": 2114
+    },
+    {
+      "file": "guide/subscription/10-clash-sub-import-failed/index.md",
+      "title": "Clash订阅链接导入失败怎么办？完整排查方法",
+      "cnChars": 2104
+    },
+    {
+      "file": "guide/troubleshooting/32-clash-connected-no-web/index.md",
+      "title": "Clash连接成功但无法打开网页怎么办？",
+      "cnChars": 2029
+    },
+    {
+      "file": "guide/troubleshooting/35-clash-system-proxy-broken/index.md",
+      "title": "Clash系统代理失效怎么办？",
+      "cnChars": 2025
+    },
+    {
+      "file": "guide/basics/05-clash-yaml-config/index.md",
+      "title": "Clash配置文件是什么？YAML结构、字段和常见写法",
+      "cnChars": 1972
+    },
+    {
+      "file": "guide/basics/03-clash-vs-mihomo/index.md",
+      "title": "Clash和Mihomo有什么区别？内核、配置与兼容性详解",
+      "cnChars": 1971
+    },
+    {
+      "file": "guide/rules/25-clash-tun-mode-deep/index.md",
+      "title": "Clash TUN模式是什么？启用条件与故障处理",
+      "cnChars": 1968
+    },
+    {
+      "file": "guide/troubleshooting/31-clash-cannot-update-sub/index.md",
+      "title": "Clash无法更新订阅怎么办？",
+      "cnChars": 1956
+    },
+    {
+      "file": "guide/troubleshooting/33-clash-dns-leak-check/index.md",
+      "title": "Clash DNS泄漏或域名解析异常如何排查？",
+      "cnChars": 1945
+    },
+    {
+      "file": "guide/troubleshooting/34-clash-tun-start-failed/index.md",
+      "title": "Clash TUN模式启动失败怎么办？",
+      "cnChars": 1921
+    },
+    {
+      "file": "guide/clients/40-macos-clash-full/index.md",
+      "title": "macOS Clash客户端安装、配置与使用指南（2027版）",
+      "cnChars": 1908
+    },
+    {
+      "file": "guide/subscription/12-clash-sub-update-failed/index.md",
+      "title": "Clash订阅更新失败怎么办？原因与修复方案",
+      "cnChars": 1905
+    },
+    {
+      "file": "guide/clients/41-android-clash-clients/index.md",
+      "title": "Android Clash兼容客户端安装与订阅教程（2027版）",
+      "cnChars": 1896
+    },
+    {
+      "file": "guide/rules/22-clash-urltest-fallback/index.md",
+      "title": "Clash如何设置自动选择和故障切换？",
+      "cnChars": 1894
+    },
+    {
+      "file": "guide/subscription/14-clash-clean-invalid-subs/index.md",
+      "title": "Clash如何删除失效订阅和重复配置？",
+      "cnChars": 1870
+    },
+    {
+      "file": "guide/troubleshooting/37-clash-broken-after-update/index.md",
+      "title": "Clash更新后无法使用怎么办？",
+      "cnChars": 1860
+    },
+    {
+      "file": "guide/troubleshooting/38-clash-log-diagnostics/index.md",
+      "title": "Clash如何排查网络连接异常和日志错误？",
+      "cnChars": 1857
+    },
+    {
+      "file": "guide/troubleshooting/28-clash-all-nodes-timeout/index.md",
+      "title": "Clash节点全部超时怎么办？",
+      "cnChars": 1799
+    },
+    {
+      "file": "guide/troubleshooting/29-verge-rev-wont-launch/index.md",
+      "title": "Clash Verge Rev无法启动怎么办？",
+      "cnChars": 1776
+    },
+    {
+      "file": "guide/rules/24-clash-dns-settings/index.md",
+      "title": "Clash DNS设置详解：配置方法与常见问题",
+      "cnChars": 1773
+    },
+    {
+      "file": "guide/clients/43-v2rayn-vs-clash/index.md",
+      "title": "V2RayN与Clash客户端有什么区别？核心、规则与适用人群对比",
+      "cnChars": 1766
+    },
+    {
+      "file": "guide/rules/21-clash-proxy-groups/index.md",
+      "title": "Clash如何设置代理组？",
+      "cnChars": 1754
+    },
+    {
+      "file": "guide/rules/26-clash-custom-site-rules/index.md",
+      "title": "Clash如何设置指定网站走代理或直连？",
+      "cnChars": 1745
+    },
+    {
+      "file": "guide/troubleshooting/30-clash-config-parse-error/index.md",
+      "title": "Clash提示配置文件解析失败怎么办？",
+      "cnChars": 1745
+    },
+    {
+      "file": "guide/subscription/18-clash-sub-converter/index.md",
+      "title": "Clash订阅转换是什么？使用场景与注意事项",
+      "cnChars": 1742
+    },
+    {
+      "file": "guide/clients/42-ios-shadowrocket-clash/index.md",
+      "title": "iPhone Shadowrocket与Clash订阅兼容性说明（2027版）",
+      "cnChars": 1741
+    },
+    {
+      "file": "guide/subscription/17-clash-manage-profiles/index.md",
+      "title": "Clash如何管理多个配置文件？",
+      "cnChars": 1739
+    },
+    {
+      "file": "guide/subscription/15-clash-yaml-error-fix/index.md",
+      "title": "Clash YAML配置文件错误如何修复？",
+      "cnChars": 1724
+    },
+    {
+      "file": "guide/troubleshooting/36-clash-port-in-use/index.md",
+      "title": "Clash出现端口占用错误怎么办？",
+      "cnChars": 1718
+    },
+    {
+      "file": "guide/clients/45-singbox-vs-mihomo/index.md",
+      "title": "sing-box与Mihomo生态有什么区别？架构、配置与客户端选择指南",
+      "cnChars": 1709
+    },
+    {
+      "file": "guide/subscription/11-clash-config-download-backup/index.md",
+      "title": "Clash配置文件如何下载、导入和备份？",
+      "cnChars": 1709
+    },
+    {
+      "file": "guide/subscription/16-clash-auto-update-sub/index.md",
+      "title": "Clash如何设置自动更新订阅？",
+      "cnChars": 1668
+    },
+    {
+      "file": "guide/subscription/13-clash-multiple-subscriptions/index.md",
+      "title": "Clash如何添加多个机场订阅？",
+      "cnChars": 1584
+    },
+    {
+      "file": "guide/clients/44-stash-vs-clash/index.md",
+      "title": "Stash和Clash客户端如何选择？苹果生态与开源Mihomo全面对比",
+      "cnChars": 1506
+    },
+    {
+      "file": "faq/install/index.md",
+      "title": "Clash 安装与客户端 FAQ（20 题）｜下载选包、权限与升级指南",
+      "cnChars": 1421
+    },
+    {
+      "file": "faq/subscription/index.md",
+      "title": "Clash 订阅与导入 FAQ（25 题）｜导入失败、更新、多订阅与安全",
+      "cnChars": 1340
+    },
+    {
+      "file": "faq/connection/index.md",
+      "title": "Clash 节点与连接故障 FAQ（25 题）｜超时、端口占用与日志排查",
+      "cnChars": 1265
+    },
+    {
+      "file": "faq/configuration/index.md",
+      "title": "Clash 配置、规则与 DNS FAQ（25 题）｜模式、代理组与 TUN",
+      "cnChars": 1186
+    },
+    {
+      "file": "faq/platform/index.md",
+      "title": "Clash 基础与跨平台兼容 FAQ（20 题）｜Mihomo、iOS、Android 与选型",
+      "cnChars": 955
+    },
+    {
+      "file": "guide/index.md",
+      "title": "Clash 50篇完整实战专题库｜基础、订阅、规则、排障、客户端与选购",
+      "cnChars": 760
+    },
+    {
+      "file": "clash-airport-ranking/edgenova/index.md",
+      "title": "边缘节点 EdgeNova 专题｜2027 Clash机场主推套餐与导入指南",
+      "cnChars": 635
+    },
+    {
+      "file": "knowledge/index.md",
+      "title": "Clash 知识中心｜基础、安装、订阅、规则、排障与选购主题目录",
+      "cnChars": 446
+    },
+    {
+      "file": "ai/network-guide/index.md",
+      "title": "ChatGPT / Claude / Gemini 与终端 AI 分流配置指南",
+      "cnChars": 423
+    },
+    {
+      "file": "about/index.md",
+      "title": "关于本站、免责声明与商业披露",
+      "cnChars": 390
+    },
+    {
+      "file": "brands/index.md",
+      "title": "12家 Clash 机场品牌档案库｜核验状态与注册入口索引",
+      "cnChars": 315
+    },
+    {
+      "file": "brands/kexinyun/index.md",
+      "title": "可信云 品牌档案｜Clash订阅核验与注册入口",
+      "cnChars": 312
+    },
+    {
+      "file": "brands/liulianyun/index.md",
+      "title": "榴莲云 品牌档案｜Clash订阅核验与注册入口",
+      "cnChars": 308
+    },
+    {
+      "file": "brands/guangnianti/index.md",
+      "title": "光年梯 品牌档案｜Clash订阅核验与注册入口",
+      "cnChars": 307
+    },
+    {
+      "file": "brands/shandianshu/index.md",
+      "title": "闪电鼠 品牌档案｜Clash订阅核验与注册入口",
+      "cnChars": 307
+    },
+    {
+      "file": "brands/yunjiexian/index.md",
+      "title": "云界线 品牌档案｜Clash订阅核验与注册入口",
+      "cnChars": 306
+    },
+    {
+      "file": "brands/dalaoyun/index.md",
+      "title": "大佬云 品牌档案｜Clash订阅核验与注册入口",
+      "cnChars": 305
+    },
+    {
+      "file": "brands/shenxing/index.md",
+      "title": "神行加速 品牌档案｜Clash订阅核验与注册入口",
+      "cnChars": 305
+    },
+    {
+      "file": "brands/sujie/index.md",
+      "title": "速界 SpeedWorld 品牌档案｜Clash订阅核验与注册入口",
+      "cnChars": 305
+    },
+    {
+      "file": "brands/jilianyun/index.md",
+      "title": "极连云 品牌档案｜Clash订阅核验与注册入口",
+      "cnChars": 303
+    },
+    {
+      "file": "brands/kuaili/index.md",
+      "title": "快狸 品牌档案｜Clash订阅核验与注册入口",
+      "cnChars": 303
+    },
+    {
+      "file": "brands/huanqiuti/index.md",
+      "title": "环球梯 品牌档案｜Clash订阅核验与注册入口",
+      "cnChars": 302
+    },
+    {
+      "file": "clients/clash-legacy/index.md",
+      "title": "Clash 原版（归档说明） 下载与使用教程｜支持平台、内核与订阅导入",
+      "cnChars": 297
+    },
+    {
+      "file": "clients/shadowrocket/index.md",
+      "title": "Shadowrocket（小火箭） 下载与使用教程｜支持平台、内核与订阅导入",
+      "cnChars": 272
+    },
+    {
+      "file": "clients/stash/index.md",
+      "title": "Stash 下载与使用教程｜支持平台、内核与订阅导入",
+      "cnChars": 263
+    },
+    {
+      "file": "clients/sing-box/index.md",
+      "title": "sing-box 下载与使用教程｜支持平台、内核与订阅导入",
+      "cnChars": 259
+    },
+    {
+      "file": "clash-airport-ranking/index.md",
+      "title": "2027 Clash机场推荐榜：12家Clash兼容机场评测与套餐对比",
+      "cnChars": 257
+    },
+    {
+      "file": "clients/v2rayn/index.md",
+      "title": "v2rayN 下载与使用教程｜支持平台、内核与订阅导入",
+      "cnChars": 257
+    },
+    {
+      "file": "clients/hiddify/index.md",
+      "title": "Hiddify 下载与使用教程｜支持平台、内核与订阅导入",
+      "cnChars": 251
+    },
+    {
+      "file": "clients/clash-verge-rev/index.md",
+      "title": "Clash Verge Rev 下载与使用教程｜支持平台、内核与订阅导入",
+      "cnChars": 247
+    },
+    {
+      "file": "clients/karing/index.md",
+      "title": "Karing 下载与使用教程｜支持平台、内核与订阅导入",
+      "cnChars": 247
+    },
+    {
+      "file": "clients/v2rayng/index.md",
+      "title": "v2rayNG 下载与使用教程｜支持平台、内核与订阅导入",
+      "cnChars": 246
+    },
+    {
+      "file": "faq/index.md",
+      "title": "Clash FAQ 常见问题中心｜110+ 基础、安装、订阅、配置与排障问答",
+      "cnChars": 215
+    },
+    {
+      "file": "clients/index.md",
+      "title": "Clash 客户端下载中心｜Windows/macOS/Android/iOS/Linux 全平台",
+      "cnChars": 156
+    },
+    {
+      "file": "tools/index.md",
+      "title": "实用代理工具与下载矩阵｜多端客户端与入门清单",
+      "cnChars": 136
+    },
+    {
+      "file": "ai/index.md",
+      "title": "AI 工具与流媒体中心｜官方入口、真实图标与 Clash 网络指引",
+      "cnChars": 89
+    },
+    {
+      "file": "search/index.md",
+      "title": "全站搜索｜Pagefind 中文全文检索",
+      "cnChars": 28
+    },
+    {
+      "file": "index.md",
+      "title": "2027 Clash梯子推荐｜Clash机场推荐、订阅教程与品牌评测",
+      "cnChars": 0
+    }
+  ]
+}

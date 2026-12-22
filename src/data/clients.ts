@@ -1,0 +1,276 @@
+export interface ClientApp {
+  slug: string
+  name: string
+  shortName: string
+  platforms: string[]
+  platformLabel: string
+  kernel: string
+  status: '活跃维护' | '已停止维护（归档）' | '付费应用'
+  logo?: string
+  officialUrl: string
+  downloadUrl: string
+  summary: string
+  packageTip: string
+  subscriptionFormats: string[]
+  highlights: string[]
+  importSteps: string[]
+  commonIssues: { q: string; a: string }[]
+}
+
+export const CLIENTS: ClientApp[] = [
+  {
+    slug: 'clash-verge-rev',
+    name: 'Clash Verge Rev',
+    shortName: 'Verge Rev',
+    platforms: ['Windows', 'macOS', 'Linux'],
+    platformLabel: 'Windows / macOS / Linux',
+    kernel: 'Mihomo (Clash Meta)',
+    status: '活跃维护',
+    logo: '/images/logos/clash-verge-rev.png',
+    officialUrl: 'https://github.com/clash-verge-rev/clash-verge-rev',
+    downloadUrl: 'https://github.com/clash-verge-rev/clash-verge-rev/releases',
+    summary: '目前桌面端最活跃的开源 Clash 图形客户端，内置 Mihomo 内核，支持规则覆写、TUN 虚拟网卡、自动更新订阅与现代协议。',
+    packageTip: 'Windows 一般选 x64-setup.exe；Apple Silicon Mac（M1–M4）选 aarch64.dmg；Intel Mac 选 x64.dmg。',
+    subscriptionFormats: ['Clash / Mihomo YAML', 'Base64 通用订阅（需配合转换或内核识别）'],
+    highlights: ['开源持续更新，内置 Mihomo 内核', '支持 TUN 模式接管终端与桌面应用流量', '支持订阅定时更新与自定义规则覆写'],
+    importSteps: [
+      '前往 GitHub Releases 下载与系统架构匹配的安装包并完成安装。',
+      '打开机场后台，复制标准 Clash / Mihomo 订阅链接。',
+      '在客户端左侧进入「订阅 (Profiles)」，将链接粘贴到顶部输入框并点击「导入」。',
+      '导入成功后点击激活该配置，在「代理 (Proxies)」中选择合适的规则模式与节点。',
+      '回到「设置」开启「系统代理」（如遇命令行工具不走代理，再按需开启 TUN 模式）。',
+    ],
+    commonIssues: [
+      { q: '导入订阅提示 Error 或超时怎么办？', a: '先检查订阅链接是否完整且未过期，再尝试开启客户端的更新代理或更换网络环境重试。' },
+      { q: '系统代理开启后终端 curl 仍直连？', a: '多数终端不自动读取系统代理，可开启 TUN 模式或在终端设置 HTTP_PROXY/HTTPS_PROXY 环境变量。' },
+    ],
+  },
+  {
+    slug: 'clash-legacy',
+    name: 'Clash 原版（归档说明）',
+    shortName: 'Clash 原版',
+    platforms: ['Windows', 'macOS', 'Linux'],
+    platformLabel: '内核归档说明',
+    kernel: 'Dreamacro Clash Core',
+    status: '已停止维护（归档）',
+    logo: '/images/logos/clash-logo.png',
+    officialUrl: 'https://github.com/Dreamacro/clash',
+    downloadUrl: 'https://github.com/clash-verge-rev/clash-verge-rev/releases',
+    summary: 'Clash 是最早流行的规则分流代理内核项目，但原仓库及多款旧版 GUI（如 Clash for Windows）已停止维护。本站保留其官方标识用于科普说明，日常使用建议迁移至活跃的 Mihomo 内核客户端。',
+    packageTip: '不建议再从第三方网盘下载来路不明的旧版安装包，请优先选择仍在 GitHub 维护的 Clash Verge Rev 或 FlClash。',
+    subscriptionFormats: ['旧版 Clash YAML（对 VLESS Reality、Hysteria2 等新协议支持有限）'],
+    highlights: ['规则分流语法与配置文件结构的起源项目', '原版项目已停止维护，不再包含新协议与安全修复', '新用户请直接安装 Clash Verge Rev 等继任客户端'],
+    importSteps: [
+      '确认当前机场订阅是否依赖 VLESS Reality / Hysteria2 等新协议。',
+      '如仍在旧版 Clash 中使用，请导出或重新复制机场后台的订阅链接。',
+      '迁移安装 Clash Verge Rev、FlClash 或 Clash Meta for Android 后重新导入。',
+    ],
+    commonIssues: [
+      { q: '为什么机场新节点在旧版 Clash 里不显示？', a: '旧版内核不支持 Reality、Hysteria2 等新协议，换用基于 Mihomo 内核的客户端即可识别。' },
+    ],
+  },
+  {
+    slug: 'shadowrocket',
+    name: 'Shadowrocket（小火箭）',
+    shortName: 'Shadowrocket',
+    platforms: ['iOS'],
+    platformLabel: 'iOS / iPadOS',
+    kernel: '独立全协议引擎',
+    status: '付费应用',
+    logo: '/images/logos/shadowrocket.jpg',
+    officialUrl: 'https://apps.apple.com/us/app/shadowrocket/id932747118',
+    downloadUrl: 'https://apps.apple.com/us/app/shadowrocket/id932747118',
+    summary: 'iPhone 与 iPad 上广泛使用的代理客户端，支持多种订阅格式导入、分流规则、延迟测试与省电运行。',
+    packageTip: '需在非中国大陆区 App Store（如美区、港区、台区）购买下载，请认准开发者名称与官方商店链接。',
+    subscriptionFormats: ['通用 Base64 订阅', 'Clash YAML 配置', '单节点 URI'],
+    highlights: ['协议兼容性广，支持主流新旧协议', '规则配置灵活，支持自动更新订阅', '仅需在 App Store 一次购买即可长期使用'],
+    importSteps: [
+      '登录外区 Apple ID，在 App Store 搜索并购买下载 Shadowrocket。',
+      '复制机场后台的订阅链接（小火箭同时支持通用订阅与部分 Clash 链接）。',
+      '打开 Shadowrocket，点击右上角「+」，类型选择「Subscribe」。',
+      '粘贴订阅链接到 URL 栏，填写备注后点击「完成」。',
+      '回到首页选择节点，打开顶部连接开关并允许添加 VPN 配置。',
+    ],
+    commonIssues: [
+      { q: '国区 App Store 搜不到小火箭怎么办？', a: '国区商店已下架该应用，需使用外区 Apple ID 登录后下载，切勿在来路不明网站下载所谓“企业签破解版”。' },
+    ],
+  },
+  {
+    slug: 'stash',
+    name: 'Stash',
+    shortName: 'Stash',
+    platforms: ['iOS', 'macOS'],
+    platformLabel: 'iOS / macOS / tvOS',
+    kernel: 'Clash 规则兼容内核',
+    status: '付费应用',
+    logo: '/images/logos/clash-logo.png',
+    officialUrl: 'https://stash.wiki/',
+    downloadUrl: 'https://apps.apple.com/app/stash-rule-based-proxy/id1596063349',
+    summary: '面向 Apple 生态的规则代理客户端，原生兼容 Clash 配置语法，提供漂亮的图形界面与覆写（Override）管理功能。',
+    packageTip: '属于 App Store 付费软件，需使用外区 Apple ID 在官方商店下载，支持 iPhone、iPad 与 macOS。',
+    subscriptionFormats: ['Clash / Mihomo YAML', 'Stash Override 覆写'],
+    highlights: ['原生支持 Clash YAML 配置文件格式', 'iOS 与 macOS 体验一致，界面清晰', '支持策略组图标、覆写规则与连接日志'],
+    importSteps: [
+      '通过外区 App Store 安装 Stash。',
+      '在机场后台复制 Clash / Mihomo 订阅链接。',
+      '打开 Stash，在「配置」页面从 URL 下载配置文件。',
+      '选中导入后的配置，在策略组挑选节点并开启连接开关。',
+    ],
+    commonIssues: [
+      { q: 'Stash 和 Shadowrocket 怎么选？', a: '如果你习惯 Clash 的 YAML 规则与覆写体验，选 Stash；如果只想要简单导入多格式通用订阅，小火箭更轻量。' },
+    ],
+  },
+  {
+    slug: 'v2rayn',
+    name: 'v2rayN',
+    shortName: 'v2rayN',
+    platforms: ['Windows', 'macOS', 'Linux'],
+    platformLabel: 'Windows / macOS / Linux',
+    kernel: 'Xray / Mihomo / sing-box',
+    status: '活跃维护',
+    logo: '/images/logos/v2rayn.png',
+    officialUrl: 'https://github.com/2dust/v2rayN',
+    downloadUrl: 'https://github.com/2dust/v2rayN/releases',
+    summary: '经典开源桌面代理客户端，支持多内核切换，界面轻量直观，适合习惯同时管理通用订阅与多协议节点的用户。',
+    packageTip: 'Windows 新手建议下载含核心的 desktop 压缩包（例如 v2rayN-windows-64-desktop.zip），解压后运行即可。',
+    subscriptionFormats: ['Base64 通用订阅', '单节点 URI', 'Mihomo / sing-box 核心'],
+    highlights: ['多年持续维护，社区教程极多', '可灵活切换 Xray / sing-box 等内核', '资源占用低，适合老电脑'],
+    importSteps: [
+      '从 GitHub Releases 下载对应系统包并解压到全英文路径目录。',
+      '复制机场的通用订阅地址（Base64）。',
+      '打开 v2rayN → 订阅分组 → 订阅分组设置 → 添加并粘贴地址。',
+      '点击「订阅分组 → 更新当前订阅（不通过代理）」。',
+      '选中节点按 Enter 设为活动服务器，底部切换「自动配置系统代理」。',
+    ],
+    commonIssues: [
+      { q: '打开后节点全失败怎么排查？', a: '先校准 Windows 系统时间（误差不超过 60 秒），再确认所选内核是否支持该节点协议。' },
+    ],
+  },
+  {
+    slug: 'v2rayng',
+    name: 'v2rayNG',
+    shortName: 'v2rayNG',
+    platforms: ['Android'],
+    platformLabel: 'Android',
+    kernel: 'Xray-core',
+    status: '活跃维护',
+    logo: '/images/logos/v2rayng.png',
+    officialUrl: 'https://github.com/2dust/v2rayNG',
+    downloadUrl: 'https://github.com/2dust/v2rayNG/releases',
+    summary: '安卓端最常用的开源代理客户端之一，体积小、运行稳定，支持通用订阅导入与分应用代理。',
+    packageTip: '现代安卓手机优先下载 arm64-v8a.apk；不确定处理器架构时可选择 universal.apk。',
+    subscriptionFormats: ['Base64 通用订阅', '单节点二维码 / URI'],
+    highlights: ['安装包轻巧，兼容性极佳', '支持分应用绕过/代理', '开源透明，更新及时'],
+    importSteps: [
+      '从 GitHub Releases 下载 arm64-v8a.apk 并安装。',
+      '左上角菜单 → 订阅分组设置 → 右上角「+」填入备注和机场订阅地址。',
+      '返回主界面，点击右上角菜单选择「更新订阅」。',
+      '选中一个节点，点击右下角「V」图标启动代理。',
+    ],
+    commonIssues: [
+      { q: '锁屏后后台断连怎么办？', a: '在手机系统设置中将 v2rayNG 的电池优化设为“无限制”，并在最近任务中锁定后台。' },
+    ],
+  },
+  {
+    slug: 'sing-box',
+    name: 'sing-box',
+    shortName: 'sing-box',
+    platforms: ['Android', 'iOS', 'macOS', 'Windows', 'Linux'],
+    platformLabel: '跨平台原生态内核与客户端',
+    kernel: 'sing-box',
+    status: '活跃维护',
+    logo: '/images/logos/sing-box-sfa.png',
+    officialUrl: 'https://sing-box.sagernet.org/',
+    downloadUrl: 'https://github.com/SagerNet/sing-box/releases',
+    summary: '高性能通用代理平台与客户端家族（包含 SFA / SFI / SFM），支持现代传输协议与二进制 SRS 规则集，内存占用低。',
+    packageTip: 'Android 使用 SFA（sing-box for Android），iOS/macOS 在外区 App Store 获取官方客户端；新手若不熟悉 JSON 配置建议搭配机场原生 sing-box 订阅。',
+    subscriptionFormats: ['sing-box JSON 配置', 'SRS 规则集'],
+    highlights: ['原生支持 Hysteria2、TUIC、Reality 等现代协议', '内存占用控制优秀，适合移动端长连', '规则集编译为二进制，加载迅速'],
+    importSteps: [
+      '按平台安装 SFA / SFI / SFM 官方客户端。',
+      '在机场后台确认是否直接提供 sing-box 格式订阅。',
+      '在 Profiles 中添加 Remote 类型配置并填入订阅链接。',
+      '启用配置并在 Dashboard 切换节点与路由模式。',
+    ],
+    commonIssues: [
+      { q: '可以把 Clash YAML 直接塞进 sing-box 吗？', a: '不能直接通用，需要机场提供 sing-box JSON 订阅，或使用支持 Clash 订阅的壳客户端（如 Karing、Hiddify）。' },
+    ],
+  },
+  {
+    slug: 'hiddify',
+    name: 'Hiddify',
+    shortName: 'Hiddify',
+    platforms: ['Windows', 'macOS', 'Android', 'iOS', 'Linux'],
+    platformLabel: 'Windows / macOS / Android / iOS / Linux',
+    kernel: 'sing-box',
+    status: '活跃维护',
+    logo: '/images/logos/hiddify.svg',
+    officialUrl: 'https://github.com/hiddify/hiddify-app',
+    downloadUrl: 'https://github.com/hiddify/hiddify-app/releases',
+    summary: '开源全平台代理客户端，基于 sing-box 内核，界面清爽直观，对新手和多种现代协议都比较友好。',
+    packageTip: 'Windows 下载 Hiddify-Windows-Setup-x64.exe；Android 选 arm64.apk；iOS 需外区商店下载。',
+    subscriptionFormats: ['Clash / Mihomo 订阅', 'sing-box JSON', 'Base64 通用订阅'],
+    highlights: ['真正跨五大平台，界面语言支持简体中文', '内置 TUN 与系统代理快速切换', '对 Reality / Hysteria2 支持完善'],
+    importSteps: [
+      '前往 GitHub Releases 或外区商店安装 Hiddify。',
+      '点击首页「+ 新配置」→「从剪贴板添加」。',
+      '在设置中将区域预设调整为「中国 (cn)」，避免国内网站绕行海外。',
+      '点击首页大圆按钮连接，并在代理页切换节点。',
+    ],
+    commonIssues: [
+      { q: '安装后国内网站变慢怎么办？', a: '检查设置中的“区域/路由”是否正确设为中国大陆绕过直连。' },
+    ],
+  },
+  {
+    slug: 'karing',
+    name: 'Karing',
+    shortName: 'Karing',
+    platforms: ['Windows', 'macOS', 'Android', 'iOS'],
+    platformLabel: 'Windows / macOS / Android / iOS',
+    kernel: 'sing-box',
+    status: '活跃维护',
+    logo: '/images/logos/karing.png',
+    officialUrl: 'https://github.com/KaringX/karing',
+    downloadUrl: 'https://github.com/KaringX/karing/releases',
+    summary: '兼容 Clash 与通用订阅的全平台 sing-box 客户端，适合希望在电脑与手机上保持统一操作习惯的用户。',
+    packageTip: '桌面端与 Android 在 GitHub Releases 获取对应安装包；iOS 需使用外区 App Store。',
+    subscriptionFormats: ['Clash YAML', 'sing-box JSON', '通用 Base64'],
+    highlights: ['同时支持 Clash 配置与通用订阅解析', '内建中文向导，减少手动改 JSON 门槛', '支持自动测速与多订阅分组'],
+    importSteps: [
+      '下载并安装对应系统版本的 Karing。',
+      '按首次向导选择「简体中文」与「中国大陆」分流地区。',
+      '进入「添加配置」粘贴机场提供的订阅链接。',
+      '回到首页开启连接开关即可使用。',
+    ],
+    commonIssues: [
+      { q: '同时导入了多个机场订阅怎么区分？', a: '在配置列表为每条订阅设置清晰备注，并在首页当前启用栏切换。' },
+    ],
+  },
+]
+
+export const EXTRA_TOOLS = [
+  {
+    name: 'Clash Meta for Android',
+    platforms: 'Android',
+    kernel: 'Mihomo',
+    logo: '/images/logos/clash-meta-android.png',
+    url: 'https://github.com/MetaCubeX/ClashMetaForAndroid/releases',
+    desc: '安卓端原生 Mihomo 客户端，完整支持 Clash YAML 规则集与现代协议。',
+  },
+  {
+    name: 'FlClash',
+    platforms: 'Windows / macOS / Android / Linux',
+    kernel: 'Mihomo',
+    logo: '/images/logos/flclash.webp',
+    url: 'https://github.com/chen08209/FlClash/releases',
+    desc: '基于 Flutter 的跨平台 Mihomo 客户端，桌面与手机 UI 风格高度统一。',
+  },
+  {
+    name: 'ClashMi',
+    platforms: 'Windows / macOS / Android / iOS',
+    kernel: 'Mihomo',
+    logo: '/images/logos/clashmi.jpg',
+    url: 'https://github.com/KaringX/clashmi/releases',
+    desc: '轻量级多端 Mihomo 客户端，主打极简导入与开箱即用。',
+  },
+]
