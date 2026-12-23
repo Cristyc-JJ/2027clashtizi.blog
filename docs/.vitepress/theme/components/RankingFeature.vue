@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AIRPORTS, FEATURED_AIRPORT } from '../../../../src/data/airports'
+import { AIRPORTS, FEATURED_AIRPORT, handleRegisterClick } from '../../../../src/data/airports'
 
 const podium = AIRPORTS.slice(1, 4)
 const compact = AIRPORTS.slice(4)
@@ -34,7 +34,7 @@ const compact = AIRPORTS.slice(4)
         <p class="rf-spotlight__desc">{{ FEATURED_AIRPORT.summary }}</p>
         <p class="rf-spotlight__disclosure"><strong>口径披露：</strong>{{ FEATURED_AIRPORT.discountNote }}</p>
         <div class="rf-spotlight__actions">
-          <a :href="FEATURED_AIRPORT.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="cdl-btn cdl-btn--primary">
+          <a :href="FEATURED_AIRPORT.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="cdl-btn cdl-btn--primary" @click="handleRegisterClick($event, FEATURED_AIRPORT)" @auxclick="handleRegisterClick($event, FEATURED_AIRPORT)">
             前往边缘节点注册 ↗
           </a>
           <a :href="FEATURED_AIRPORT.reviewPath" class="cdl-btn cdl-btn--secondary">阅读主推专题</a>
@@ -79,7 +79,7 @@ const compact = AIRPORTS.slice(4)
           <span>{{ item.trafficRef }}</span>
         </div>
         <div class="rf-podium__cta">
-          <a :href="item.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="cdl-btn cdl-btn--primary cdl-btn--sm">注册 ↗</a>
+          <a :href="item.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="cdl-btn cdl-btn--primary cdl-btn--sm" @click="handleRegisterClick($event, item)" @auxclick="handleRegisterClick($event, item)">注册 ↗</a>
           <a :href="item.reviewPath" class="rf-link">档案</a>
         </div>
       </article>
@@ -101,7 +101,7 @@ const compact = AIRPORTS.slice(4)
           </div>
           <span class="rf-ledger__price">{{ item.monthlyRef }}</span>
           <span class="rf-ledger__code">{{ item.couponCode }}</span>
-          <a :href="item.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="rf-ledger__go">入口 ↗</a>
+          <a :href="item.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="rf-ledger__go" @click="handleRegisterClick($event, item)" @auxclick="handleRegisterClick($event, item)">入口 ↗</a>
         </div>
       </div>
     </div>

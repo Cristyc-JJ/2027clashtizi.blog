@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { AIRPORTS, RANKING_CATEGORIES } from '../../../../src/data/airports'
+import { AIRPORTS, RANKING_CATEGORIES, handleRegisterClick } from '../../../../src/data/airports'
 
 const activeCat = ref('all')
 
@@ -54,7 +54,7 @@ const filtered = computed(() => {
         </div>
         <div class="cdl-airport-actions">
           <a :href="item.reviewPath" class="cdl-btn cdl-btn--secondary cdl-btn--sm">独立档案</a>
-          <a :href="item.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="cdl-btn cdl-btn--primary cdl-btn--sm">
+          <a :href="item.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="cdl-btn cdl-btn--primary cdl-btn--sm" @click="handleRegisterClick($event, item)" @auxclick="handleRegisterClick($event, item)">
             官方注册入口 ↗
           </a>
         </div>

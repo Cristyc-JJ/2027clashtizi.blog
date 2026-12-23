@@ -17,6 +17,7 @@ export interface AirportBrand {
   slug: string
   logo: string
   registerUrl: string
+  registerUrls?: string[]
   isFeatured: boolean
   isCommercialTop?: boolean
   logoInitials: string
@@ -54,7 +55,12 @@ export const AIRPORTS: AirportBrand[] = [
     enName: 'EdgeNova',
     slug: 'edgenova',
     logo: '/images/brands/edgenova.webp',
-    registerUrl: 'https://cristyc.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrl: 'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    registerUrls: [
+      'https://vip02.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip03.edgenovaaff.cc/#/register?code=WWiIvxL9',
+      'https://vip01.edgenovaaff.cc/#/register?code=WWiIvxL9',
+    ],
     isFeatured: true,
     isCommercialTop: true,
     logoInitials: 'EN',
@@ -544,3 +550,22 @@ export const RANKING_CATEGORIES = [
 ]
 
 export const FEATURED_AIRPORT = AIRPORTS[0]
+
+export function getRandomRegisterUrl(brand: Pick<AirportBrand, 'registerUrl' | 'registerUrls'>): string {
+  const urls = brand.registerUrls
+  if (urls && urls.length > 0) {
+    return urls[Math.floor(Math.random() * urls.length)]
+  }
+  return brand.registerUrl
+}
+
+export function handleRegisterClick(
+  event: MouseEvent,
+  brand: Pick<AirportBrand, 'registerUrl' | 'registerUrls'>,
+): void {
+  if (!brand.registerUrls?.length) return
+  const target = event.currentTarget
+  if (target instanceof HTMLAnchorElement) {
+    target.href = getRandomRegisterUrl(brand)
+  }
+}

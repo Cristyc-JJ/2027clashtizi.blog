@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { AIRPORTS } from '../../../../src/data/airports'
+import { AIRPORTS, handleRegisterClick } from '../../../../src/data/airports'
 </script>
 
 <template>
@@ -39,6 +39,8 @@ import { AIRPORTS } from '../../../../src/data/airports'
           target="_blank"
           rel="sponsored nofollow noopener noreferrer"
           class="cdl-btn cdl-btn--primary cdl-btn--sm"
+          @click="handleRegisterClick($event, item)"
+          @auxclick="handleRegisterClick($event, item)"
         >
           注册入口 ↗
         </a>

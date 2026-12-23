@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { AIRPORTS } from '../../../../src/data/airports'
+import { AIRPORTS, handleRegisterClick } from '../../../../src/data/airports'
 
 const props = defineProps<{ id: string }>()
 
@@ -20,7 +20,7 @@ const brand = computed(() => AIRPORTS.find((a) => a.id === props.id) ?? AIRPORTS
         </div>
         <p style="margin:4px 0 0;font-size:13px;color:var(--cdl-muted);">{{ brand.tagline }} · 最近复核：{{ brand.lastReviewed }}</p>
       </div>
-      <a :href="brand.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="cdl-btn cdl-btn--primary cdl-btn--sm">
+      <a :href="brand.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="cdl-btn cdl-btn--primary cdl-btn--sm" @click="handleRegisterClick($event, brand)" @auxclick="handleRegisterClick($event, brand)">
         前往官方注册入口 ↗
       </a>
     </div>

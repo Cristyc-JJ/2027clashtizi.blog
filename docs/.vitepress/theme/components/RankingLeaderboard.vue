@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { AIRPORTS, RANKING_CATEGORIES } from '../../../../src/data/airports'
+import { AIRPORTS, RANKING_CATEGORIES, handleRegisterClick } from '../../../../src/data/airports'
 
 const activeCat = ref('all')
 
@@ -48,7 +48,7 @@ const restTier = computed(() => filtered.value.filter((a) => a.rank >= 5))
         <div><span>优惠码</span><strong>{{ topOne.couponCode }}</strong></div>
       </div>
       <div class="rl-actions">
-        <a :href="topOne.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="cdl-btn cdl-btn--primary">前往边缘节点注册 ↗</a>
+        <a :href="topOne.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="cdl-btn cdl-btn--primary" @click="handleRegisterClick($event, topOne)" @auxclick="handleRegisterClick($event, topOne)">前往边缘节点注册 ↗</a>
         <a :href="topOne.reviewPath" class="cdl-btn cdl-btn--secondary">查看独立专题与套餐表</a>
       </div>
     </article>
@@ -72,7 +72,7 @@ const restTier = computed(() => filtered.value.filter((a) => a.rank >= 5))
           <span><strong>流量：</strong>{{ item.trafficRef }}</span>
           <div style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;">
             <a :href="item.reviewPath" class="cdl-btn cdl-btn--secondary cdl-btn--sm">独立档案</a>
-            <a :href="item.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="cdl-btn cdl-btn--primary cdl-btn--sm">注册入口 ↗</a>
+            <a :href="item.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="cdl-btn cdl-btn--primary cdl-btn--sm" @click="handleRegisterClick($event, item)" @auxclick="handleRegisterClick($event, item)">注册入口 ↗</a>
           </div>
         </div>
       </article>
@@ -93,7 +93,7 @@ const restTier = computed(() => filtered.value.filter((a) => a.rank >= 5))
         </div>
         <div class="rl-rest__btns">
           <a :href="item.reviewPath" class="rl-text-link">档案</a>
-          <a :href="item.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="cdl-btn cdl-btn--primary cdl-btn--sm">注册 ↗</a>
+          <a :href="item.registerUrl" target="_blank" rel="sponsored nofollow noopener noreferrer" class="cdl-btn cdl-btn--primary cdl-btn--sm" @click="handleRegisterClick($event, item)" @auxclick="handleRegisterClick($event, item)">注册 ↗</a>
         </div>
       </article>
     </div>
